@@ -1,4 +1,4 @@
-export const states = ["Maharashtra", "Karnataka", "Delhi"];
+export const states = ["Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Gujarat", "Goa", "Himachal Pradesh", "Haryana", "Kerala", "Karnataka", "Jharkhand", "Madhya Pradesh", "Maharashtra", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal", "Delhi"];
 export const cities = {
   Maharashtra: ["Mumbai", "Pune", "Nagpur"],
   Karnataka: ["Bangalore", "Mysore", "Hubli"],
