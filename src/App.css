@@ -1,3 +1,5 @@
+
+/* Root Variables */
 :root {
   --primary: #2f80ed;
   --secondary: #56ccf2;
@@ -6,12 +8,14 @@
   --text-light: #636e72;
 }
 
+/* Reset */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* Body */
 body {
   font-family: 'Inter', sans-serif;
   background: linear-gradient(to left, #eb8ce9, #faf8f8);
@@ -19,33 +23,104 @@ body {
   line-height: 1.6;
 }
 
+/* Layout with Sidebar */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Content area shifts to right */
+.content {
+  margin-left: 220px;
+  padding: 30px;
+  flex: 1;
+}
+
+/* Containers */
 .container {
-  max-width: 1100px;
+  max-width: 500px;
   margin: 0 auto;
   padding: 2rem;
 }
 
+.landing-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem;
+}
+
+.registration-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.events-container {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+/* Typography */
 h1 {
   font-weight: 700;
   margin-bottom: 1rem;
   color: var(--primary);
+  text-align: center;
+}
+/* Overlay for modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to left, #eb8ce9, #faf8f8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; 
+  overflow-y: auto; 
+  z-index: 1000;
+}
+
+/* Wrapper to prevent click propagation */
+.modal-wrapper {
+  background:#e6bce6;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh; /* limit height to 90% of viewport */
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  overflow-y: auto; /* scroll inside if content is taller */
+  padding: 20px;
+}
+
+.checkHead {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--primary);
+  text-align: center;
 }
 
 h2 {
-  font-weight: 400;
+  font-weight: 500;
   font-size: 1.4rem;
+  margin-bottom: 0.5rem;
 }
 
 p {
-  color: var(--text-light);
+  color: black;
   margin-bottom: 1.2rem;
 }
 
-.btn {
+/* Buttons */
+.btn,
+button {
   display: inline-block;
-  padding: 14px 24px;
+  padding: 12px 20px;
   margin: 10px 8px 0 0;
-  background: linear-gradient(to right, var(--primary), var(--secondary));
+  background: linear-gradient(to right, purple, rgb(177, 21, 21));
   color: white;
   font-weight: 600;
   border: none;
@@ -54,31 +129,61 @@ p {
   transition: transform 0.2s ease, box-shadow 0.2s;
 }
 
-.btn:hover {
+.btn:hover,
+button:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-.card {
-  background: white;
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Events grid layout */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); /* 3 per row */
+  gap: 20px;
+}
+
+/* Event card styling */
+
+
+/* Card / Event styling */
+.card,
+.event-card {
+  background: rgb(247, 193, 193);
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
   margin-bottom: 1.5rem;
   transition: transform 0.2s ease;
+  height:100%;
 }
 
-.card:hover {
+.card:hover,
+.event-card:hover {
   transform: scale(1.02);
 }
 
+.event-name {
+  color: black;
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Forms */
 form label {
   display: block;
   margin-top: 1rem;
   font-weight: 600;
 }
 
-input, textarea, select {
+input,
+textarea,
+select {
   width: 100%;
   padding: 12px;
   margin-top: 6px;
@@ -89,8 +194,64 @@ input, textarea, select {
   background: #fff;
 }
 
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+
+.modal h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.modal-footer {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.modal-footer button {
+  min-width: 100px;
+}
+
+/* Center screen utility */
+.center-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; 
+  width: 100vw;  
+  background-color: #f9f9f9; 
+}
+
+/* Responsive */
 @media screen and (max-width: 768px) {
-  .container {
+  .container,
+  .registration-container,
+  .events-container {
     padding: 1.5rem;
   }
 
@@ -98,8 +259,18 @@ input, textarea, select {
     font-size: 1.75rem;
   }
 
-  .btn {
+  .btn,
+  button {
     width: 100%;
     margin-bottom: 10px;
+  }
+
+  .sidebar {
+    width: 180px;
+  }
+
+  .content {
+    margin-left: 180px;
+    padding: 20px;
   }
 }
