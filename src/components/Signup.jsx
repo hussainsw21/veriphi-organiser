@@ -1,4 +1,4 @@
-// src/pages/Signup.jsx
+// src/components/Signup.jsx
 import React, { useState } from "react";
 import { registerOrganiser } from "../api/organizerApi"; 
 import { useNavigate } from "react-router-dom";
@@ -7,6 +7,8 @@ const Signup = () => {
   const [orgName, setOrgName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [contactNumber, setContactNumber] = useState(""); //latest-update
+  const [contactPerson, setContactPerson] = useState(""); //latest-update
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
 
@@ -16,6 +18,8 @@ const Signup = () => {
       const organiserObj = {
         name: orgName,
         email: email,
+        contactNumber: contactNumber, //latest-update
+        contactPerson: contactPerson  //latest-update
       };
 
       console.log("Sending signup request:", organiserObj, password);
@@ -68,6 +72,24 @@ const Signup = () => {
           className="w-full mb-4 p-2 border rounded"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          required
+        />
+
+        <input
+          type="tel"
+          placeholder="Contact Number"
+          className="w-full mb-4 p-2 border rounded"
+          value={contactNumber}
+          onChange={(e) => setContactNumber(e.target.value)}
+          required
+        />
+
+        <input
+          type="text"
+          placeholder="Contact Person"
+          className="w-full mb-4 p-2 border rounded"
+          value={contactPerson}
+          onChange={(e) => setContactPerson(e.target.value)}
           required
         />
 

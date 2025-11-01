@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import ScheduleEventModal from "./ScheduleEventModal";
+import ViewScheduleModal from "./ViewScheduleModal"; {/* NEW */}
 import { getOrganiser } from "../auth/authStorage";
 import { venues } from "../data/venueData";
 
@@ -10,6 +11,7 @@ const SCHEDULE_API_BASE = "https://veriphi-backend.onrender.com/eventSchedule";
 const Events = () => {
   const [events, setEvents] = useState([]);
   const [selectedEvent, setSelectedEvent] = useState(null);
+  const [viewingEvent, setViewingEvent] = useState(null);
 
   useEffect(() => {
     const fetchEvents = async () => {
@@ -66,7 +68,9 @@ const Events = () => {
               crowd: payload.crowd,
               price: payload.price,
               venueId: payload.venue.id,
-              venueName: venues.find(v => v.id === payload.venue.id)?.name || "Unknown"
+              venueName: venues.find(v => v.id === payload.venue.id)?.name || "Unknown",
+              state: payload.state,
+              city: payload.city
             }
           : ev
       ));
@@ -103,6 +107,7 @@ const Events = () => {
                 <p><strong>Scheduled on:</strong> {ev.date} at {ev.time}</p>
                 <p><strong>Venue:</strong> {ev.venueName || "Unknown"}</p>
                 <button onClick={() => setSelectedEvent(ev)}>Edit Schedule</button>
+                <button onClick={() => setViewingEvent(ev)}>View Schedule</button> {/* NEW */}
               </>
             )}
           </div>
@@ -122,6 +127,24 @@ const Events = () => {
                 event={selectedEvent}
                 onClose={() => setSelectedEvent(null)}
                 onSave={onSchedule}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* View Schedule Modal NEW */}
+        {viewingEvent && (
+          <div
+            className="modal-overlay"
+            onClick={() => setViewingEvent(null)}
+          >
+            <div
+              className="modal-wrapper"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <ViewScheduleModal
+                event={viewingEvent}
+                onClose={() => setViewingEvent(null)}
               />
             </div>
           </div>

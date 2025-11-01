@@ -1,1 +1,1 @@
-echo "backend/" >> .gitignore
+backend/src/main/resources/application.properties

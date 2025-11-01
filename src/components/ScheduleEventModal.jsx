@@ -46,7 +46,9 @@ const ScheduleEventModal = ({ event, onClose, onSave }) => {
       startTime: schedule.time,
       saleStart: schedule.saleStart,
       crowd: Number(schedule.crowd),
-      price: Number(schedule.price)
+      price: Number(schedule.price),
+      state: schedule.state,
+      city: schedule.city
     };
 
     console.log("Payload sent to backend:", payload);
